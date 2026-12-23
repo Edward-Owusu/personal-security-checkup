@@ -10,8 +10,9 @@ from datetime import date
 import streamlit as st
 
 from checkup import AREAS, QUESTIONS, action_plan, area_score, overall_score, rating
+from report import build_pdf
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 REPO = "https://github.com/Edward-Owusu/personal-security-checkup"
 
 st.set_page_config(page_title="Personal Security Checkup", page_icon="🔐",
@@ -239,20 +240,6 @@ def page_exposure():
 
 
 # ---------- results ----------
-def plan_text(score, label, plan, areas):
-    lines = [f"Personal Security Checkup – my action plan ({date.today():%B %d, %Y})", "",
-             f"Overall score: {score}/100 ({label})", ""]
-    lines += ["Scores by area:"] + [f"  - {t}: {s}/100" for t, s in areas] + ["", "What to do, most important first:"]
-    lines += [f"  {n}. [{p['area']}] {p['action']}" for n, p in enumerate(plan, 1)] or ["  Nothing to fix. Keep it up!"]
-    lines += ["", "Trusted guidance:",
-              "  - CISA Secure Our World (US): https://www.cisa.gov/secure-our-world",
-              "  - NCSC Cyber Aware (UK): https://www.ncsc.gov.uk/cyberaware",
-              "  - Get Cyber Safe (Canada): https://www.getcybersafe.gc.ca/",
-              "  - Australian Cyber Security Centre: https://www.cyber.gov.au/",
-              "", f"Created with Personal Security Checkup v{VERSION} – {REPO}"]
-    return "\n".join(lines)
-
-
 def page_results():
     stepper(RESULTS_STEP)
     a = ss.answers
@@ -292,8 +279,8 @@ def page_results():
                 for n, p in enumerate(rest, 6):
                     st.markdown(f"**{n}.** *{p['area']}*: {p['action']}")
 
-    st.download_button("Download my action plan (.txt)", plan_text(score, label, plan, areas),
-                       file_name="my-security-action-plan.txt", mime="text/plain", type="primary")
+    st.download_button("Download my report (PDF)", build_pdf(score, label, message, areas, plan, VERSION, REPO),
+                       file_name="my-security-checkup-report.pdf", mime="application/pdf", type="primary")
 
     st.markdown('<div class="psc-card" style="margin-top:1rem"><b>Trusted guidance near you</b><br>'
                 '<a href="https://www.cisa.gov/secure-our-world" target="_blank">CISA Secure Our World</a> (United States) · '
