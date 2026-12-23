@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Personal Security Checkup: a private self-assessment of everyday cybersecurity habits"
+version: 0.1.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/Edward-Owusu/personal-security-checkup"
+authors:
+  - family-names: Owusu
+    given-names: Edward
+    orcid: "https://orcid.org/0009-0002-8422-912X"
+keywords:
+  - cybersecurity awareness
+  - cyber hygiene
+  - personal security
+  - data breach
+  - multifactor authentication
