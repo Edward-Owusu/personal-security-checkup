@@ -2,7 +2,7 @@
 
 A free, private self-assessment that helps anyone, anywhere, see how well they protect their own accounts, devices and personal data, and get a ranked action plan to fix the gaps.
 
-**Live app:** _add your Streamlit link here_
+**Live app:** https://personal-security-checkup.streamlit.app/
 
 ## What it does
 
