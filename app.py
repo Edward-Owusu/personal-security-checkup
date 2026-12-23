@@ -22,9 +22,23 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap');
 :root { --ink:#1F2A44; --coral:#E4572E; --paper:#FBF6EE; --card:#FFFFFF; --muted:#5E6678; --line:#E9E1D4; --ok:#2E7D5B; --warn:#C7811A; }
-html, body, [data-testid="stAppViewContainer"] { background: var(--paper); }
+html, body { background: var(--paper); }
+[data-testid="stAppViewContainer"] {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.35) 1px, transparent 0) 0 0 / 24px 24px,
+    radial-gradient(48rem 34rem at 0% 0%, rgba(228,87,46,.85), transparent 62%),
+    radial-gradient(46rem 34rem at 100% 10%, rgba(91,79,207,.75), transparent 62%),
+    radial-gradient(52rem 36rem at 15% 100%, rgba(242,166,90,.70), transparent 62%),
+    radial-gradient(50rem 36rem at 95% 100%, rgba(31,42,68,.70), transparent 62%),
+    linear-gradient(135deg, #F7B08A 0%, #C9B6F0 55%, #8E9AD6 100%);
+  background-attachment: fixed;
+}
+.block-container { background: rgba(251,246,238,.93); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.85); border-radius: 28px; box-shadow: 0 30px 80px rgba(31,42,68,.28);
+  margin-top: 2.2rem; margin-bottom: 2.5rem; padding: 2.4rem 2.6rem 2rem !important; }
+@media (max-width: 640px) { .block-container { margin: .8rem .5rem 1.5rem; padding: 1.4rem 1.1rem 1.2rem !important; border-radius: 20px; } }
 [data-testid="stSidebar"], [data-testid="collapsedControl"], #MainMenu, footer, header[data-testid="stHeader"] { display:none; }
-.block-container { max-width: 760px; padding-top: 2.2rem; padding-bottom: 3rem; }
+.block-container { max-width: 800px; }
 html, body, p, li, label, .stMarkdown, .stRadio, button { font-family: 'Nunito Sans', system-ui, sans-serif; color: var(--ink); }
 h1, h2, h3, .psc-title { font-family: 'Fraunces', Georgia, serif !important; color: var(--ink); letter-spacing:-0.01em; }
 .psc-kicker { color: var(--coral); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; }
